@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package testservice;
+
+// -------------------------------------------------------
+// Service, поддерживающий все 4 типа RPC-вызовов
+// -------------------------------------------------------
+service MyService {
+    // --- Unary RPC ---
+    rpc GetItem (GetRequest) returns (Item);
+    rpc SlowMethod (SlowRequest) returns (Item);
+
+    // --- Server Streaming RPC ---
+    rpc ListItems (ListRequest) returns (stream Item);
+
+    // --- Client Streaming RPC ---
+    rpc UploadItems (stream Item) returns (UploadSummary);
+
+    // --- Bidirectional Streaming RPC ---
+    rpc ChatItems (stream ChatMessage) returns (stream ChatMessage);
+}
+
+// -------------------------------------------------------
+// Сообщения
+// -------------------------------------------------------
+
+message GetRequest {
+    int32 id = 1;
+}
+
+message SlowRequest {
+    int32 delay_ms = 1;
+}
+
+message ListRequest {
+    int32 limit = 1;
+}
+
+message Item {
+    int32 id = 1;
+    string name = 2;
+}
+
+message UploadSummary {
+    int32 count = 1;
+}
+
+message ChatMessage {
+    int32 user_id = 1;
+    string text = 2;
+    int32 seq = 3;
+}
